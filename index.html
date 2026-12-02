@@ -2099,7 +2099,7 @@
     function sortCatalogItems(items, dateSelector = latestItemTimestamp) {
         const direction = document.getElementById('catalogSort')?.value === 'oldest' ? 1 : -1;
         return [...items].sort((a, b) => {
-            const byDate = direction * (dateSelector(b) - dateSelector(a));
+            const byDate = direction * (dateSelector(a) - dateSelector(b));
             if (byDate) return byDate;
             const aName = a.name || a.current?.name || '';
             const bName = b.name || b.current?.name || '';
