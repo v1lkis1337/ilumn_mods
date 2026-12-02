@@ -1337,6 +1337,101 @@
             *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         }
 
+    
+        /* Softer light theme, consistent controls, release details and first-visit FAQ. */
+        [data-theme="light"] {
+            color-scheme: light;
+            --bg: #e8e9ed;
+            --bg-gradient: radial-gradient(ellipse at 50% -18%, rgba(119,96,255,.07), transparent 52%), #e8e9ed;
+            --glass-bg: rgba(247,248,250,.92);
+            --glass-border: rgba(39,44,57,.10);
+            --glass-border-hover: rgba(94,77,159,.35);
+            --text-primary: #292c35;
+            --text-secondary: #5a5f6c;
+            --text-muted: #797e8a;
+            --accent: #7663bd;
+            --accent-glow: rgba(118,99,189,.09);
+            --toast-bg: rgba(246,247,249,.98);
+            --neon-glow: none;
+            --neon-border: 0 0 0 1px rgba(39,44,57,.09);
+            --neon-hover: 0 0 0 1px rgba(118,99,189,.24), 0 10px 24px rgba(40,44,56,.09);
+            --btn-review: rgba(70,112,185,.10);
+            --btn-review-hover: rgba(70,112,185,.18);
+            --btn-download: rgba(49,135,99,.10);
+            --btn-download-hover: rgba(49,135,99,.18);
+            --btn-inactive: rgba(89,96,111,.06);
+            --btn-inactive-color: #858a95;
+            --btn-copy: rgba(118,99,189,.09);
+            --btn-copy-hover: rgba(118,99,189,.16);
+        }
+        [data-theme="light"] .hero { background: linear-gradient(115deg,#ececf0,#e9e7ef); }
+        [data-theme="light"] .updates-section,
+        [data-theme="light"] .category { background: rgba(248,249,251,.72); }
+        [data-theme="light"] .global-search input,
+        [data-theme="light"] .search-box input { background: rgba(250,250,252,.86); }
+        button, select {
+            font-family: inherit;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+        }
+        button:not(:disabled):hover { filter: brightness(1.06); transform: translateY(-1px); }
+        button:not(:disabled):active { transform: translateY(0) scale(.985); }
+        button:disabled { opacity: .56; cursor: not-allowed; filter: saturate(.55); }
+        .filter-btn, .sound-toggle, .lang-toggle, .theme-toggle,
+        .btn-review, .btn-download, .btn-copy, .v-review, .v-download, .v-copy,
+        .version-review-btn, .version-download-btn, .version-copy-btn,
+        .top-review-btn, .top-download-btn, .top-copy-btn {
+            border-radius: 9px;
+            box-shadow: none;
+        }
+        .filter-btn { border-color: var(--glass-border); font-weight: 600; }
+        .btn-review.active-btn, .btn-download.active-btn, .btn-copy,
+        .v-review.active-btn, .v-download.active-btn, .v-copy,
+        .version-review-btn.active-btn, .version-download-btn.active-btn,
+        .version-copy-btn, .top-review-btn.active-btn, .top-download-btn.active-btn, .top-copy-btn {
+            border: 1px solid var(--glass-border);
+        }
+        .catalog-sort { display: flex; align-items: center; justify-content: flex-end; gap: 9px; margin: -1px 0 10px; color: var(--text-muted); font-size: .72rem; }
+        .catalog-sort select {
+            min-height: 36px; padding: 0 30px 0 11px; border: 1px solid var(--glass-border);
+            background: var(--glass-bg); color: var(--text-secondary); font-size: .72rem; cursor: pointer;
+        }
+        .catalog-sort select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .catalog-sort option { background: var(--glass-bg); color: var(--text-primary); }
+        .new-badge {
+            display: inline-flex; align-items: center; margin-left: 6px; padding: 2px 6px;
+            border: 1px solid rgba(112,164,132,.28); border-radius: 999px;
+            background: rgba(112,164,132,.10); color: #82b997; font-size: .55rem;
+            font-weight: 700; letter-spacing: .06em; vertical-align: middle;
+        }
+        [data-theme="light"] .new-badge { color: #427955; background: rgba(74,139,92,.09); border-color: rgba(74,139,92,.22); }
+        .update-release { display: flex; align-items: center; gap: 9px; cursor: default; border-color: rgba(165,139,255,.22); }
+        .update-release strong { color: var(--accent); font-size: .66rem; }
+        .faq-overlay[hidden] { display: none; }
+        .faq-overlay {
+            position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
+            padding: 24px; background: rgba(4,6,10,.72); backdrop-filter: blur(12px);
+        }
+        .faq-dialog {
+            position: relative; width: min(100%, 700px); max-height: min(88vh, 760px); overflow: auto;
+            padding: 34px; border: 1px solid var(--glass-border); border-radius: 20px;
+            background: var(--glass-bg); color: var(--text-primary); box-shadow: 0 24px 80px rgba(0,0,0,.35);
+        }
+        .faq-kicker { display: flex; align-items: center; gap: 9px; color: var(--text-secondary); font-size: .67rem; font-weight: 700; letter-spacing: .14em; }
+        .faq-dialog h2 { margin: 15px 44px 9px 0; font-size: clamp(1.45rem,3vw,2rem); line-height: 1.15; letter-spacing: -.04em; }
+        .faq-intro { max-width: 560px; color: var(--text-secondary); font-size: .88rem; line-height: 1.6; }
+        .faq-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 23px; }
+        .faq-grid article { padding: 14px; border: 1px solid var(--glass-border); border-radius: 12px; background: var(--accent-glow); }
+        .faq-grid h3 { margin-bottom: 7px; color: var(--text-primary); font-size: .78rem; }
+        .faq-grid p { color: var(--text-secondary); font-size: .7rem; line-height: 1.55; }
+        .faq-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--glass-border); }
+        .faq-footer > div { display: grid; gap: 4px; color: var(--text-muted); font-size: .66rem; }
+        .faq-footer strong { color: var(--text-primary); font-size: .76rem; }
+        .faq-close, .faq-continue { min-height: 38px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-primary); cursor: pointer; }
+        .faq-close { position: absolute; top: 17px; right: 17px; width: 36px; padding: 0; font-size: 1.2rem; }
+        .faq-continue { padding: 0 14px; border-color: rgba(165,139,255,.3); background: var(--accent-glow); font-size: .72rem; }
+
     </style>
 </head>
 <body data-theme="dark">
@@ -1377,6 +1472,7 @@
         <div class="updates-content">
             <div>
                 <div class="updates-list" id="updatesList">
+                    <div class="update-item update-release" role="note"><span id="sitePatchLabel">Обновление сайта · FAQ, тема, звук и сортировка</span><strong>0.10</strong><span class="upd-date">(03.12.2026)</span></div>
                     <div class="update-item" data-target="pain-redux" data-open-family="true">Pain Redux <span class="upd-date">(17.06.2026)</span></div>
                     <div class="update-item" data-target="homixide-redux" data-open-family="true">HOMIXIDE REDUX <span class="upd-date">(17.06.2026)</span></div>
                     <div class="update-item" data-target="skyline-redux" data-open-family="true">SKYLINE REDUX <span class="upd-date">(17.06.2026)</span></div>
@@ -1397,6 +1493,7 @@
         <div class="global-search">
             <input type="text" id="globalSearch" placeholder="🔍 Поиск модов по всем категориям..." autocomplete="off">
         </div>
+        <div class="catalog-sort"><label for="catalogSort" id="catalogSortLabel">Сортировать</label><select id="catalogSort" aria-label="Сортировать"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option></select></div>
         <div class="filter-buttons">
             <button class="filter-btn active" data-filter="all">Все</button>
             <button class="filter-btn" data-filter="sounds">🎧 Звуки</button>
@@ -1483,7 +1580,22 @@
     </div>
 </div>
 
-<div class="build-version">0.09 · 03.12.2026</div>
+<div class="build-version">0.10 · 03.12.2026</div>
+
+<div class="faq-overlay" id="faqOverlay" hidden>
+    <section class="faq-dialog" role="dialog" aria-modal="true" aria-labelledby="faqTitle" tabindex="-1">
+        <button class="faq-close" id="faqClose" type="button" aria-label="Закрыть FAQ" title="Закрыть FAQ">×</button>
+        <div class="faq-kicker"><span class="hero-dot"></span><span id="faqKicker">ПЕРВЫЙ РАЗ НА ILUMN?</span></div>
+        <h2 id="faqTitle">Каталог модификаций для GTA RP</h2>
+        <p class="faq-intro" id="faqIntro">Здесь собраны модификации для GTA 5 RP, Majestic RP и Russia Online.</p>
+        <div class="faq-grid">
+            <article><h3 id="faqCatalogTitle">Что здесь есть?</h3><p id="faqCatalogText">Редуксы, звуки, GUNPAC, TIME/MAP и сборки игровых семей.</p></article>
+            <article><h3 id="faqHowTitle">Как пользоваться?</h3><p id="faqHowText">Найди мод через поиск или выбери категорию. Открой карточку, чтобы увидеть версии и описание.</p></article>
+            <article><h3 id="faqLinksTitle">Как работают ссылки?</h3><p id="faqLinksText">Кнопки ведут к обзорам и загрузкам. Если кнопка неактивна, ссылка ещё не добавлена.</p></article>
+        </div>
+        <div class="faq-footer"><div><span id="faqOwnerLabel">Создатель</span><strong>Discord: 0po5</strong></div><button class="faq-continue" id="faqContinue" type="button">Понятно, открыть каталог</button></div>
+    </section>
+</div>
 
 <script>
     // === ДАННЫЕ ===
@@ -1498,6 +1610,27 @@
             heroTitle: "Настрой игру <strong>под себя</strong>",
             heroLead: "Редуксы, звуки, оружие и карты для GTA 5 RP — собрали нужное в одном месте.",
             heroCta: "Открыть каталог",
+            sitePatchLabel: "Обновление сайта · FAQ, тема, звук и сортировка",
+            sortLabel: "Сортировать",
+            sortNewest: "Сначала новые",
+            sortOldest: "Сначала старые",
+            newBadge: "НОВОЕ",
+            reviewAction: "Открыть обзор",
+            reviewMissing: "Обзор для «{{name}}» ещё не добавлен",
+            downloadAction: "Скачать",
+            downloadMissing: "Ссылка для «{{name}}» ещё не добавлена",
+            faqKicker: "ПЕРВЫЙ РАЗ НА ILUMN?",
+            faqTitle: "Каталог модификаций для GTA RP",
+            faqIntro: "Здесь собраны модификации для GTA 5 RP, Majestic RP и Russia Online.",
+            faqCatalogTitle: "Что здесь есть?",
+            faqCatalogText: "Редуксы, звуки, GUNPAC, TIME/MAP и сборки игровых семей.",
+            faqHowTitle: "Как пользоваться?",
+            faqHowText: "Найди мод через поиск или выбери категорию. Открой карточку, чтобы увидеть версии и описание.",
+            faqLinksTitle: "Как работают ссылки?",
+            faqLinksText: "Кнопки ведут к обзорам и загрузкам. Если кнопка неактивна, ссылка ещё не добавлена.",
+            faqOwnerLabel: "Создатель",
+            faqContinue: "Понятно, открыть каталог",
+            faqClose: "Закрыть FAQ",
             searchPlaceholder: "🔍 Поиск модов по всем категориям...",
             filterAll: "Все",
             filterSounds: "🎧 Звуки",
@@ -1541,6 +1674,27 @@
             heroTitle: "Make the game <strong>your own</strong>",
             heroLead: "Redux packs, sounds, weapons and maps for GTA 5 RP — everything you need in one place.",
             heroCta: "Browse the catalog",
+            sitePatchLabel: "Site update · FAQ, theme, sound and sorting",
+            sortLabel: "Sort by",
+            sortNewest: "Newest first",
+            sortOldest: "Oldest first",
+            newBadge: "NEW",
+            reviewAction: "Open review",
+            reviewMissing: "Review for “{{name}}” has not been added",
+            downloadAction: "Download",
+            downloadMissing: "Download link for “{{name}}” has not been added",
+            faqKicker: "YOUR FIRST TIME ON ILUMN?",
+            faqTitle: "A mod catalog for GTA RP",
+            faqIntro: "Browse mods for GTA 5 RP, Majestic RP and Russia Online in one place.",
+            faqCatalogTitle: "What is here?",
+            faqCatalogText: "Redux packs, sounds, GUNPAC, TIME/MAP and family mod collections.",
+            faqHowTitle: "How do I use it?",
+            faqHowText: "Search for a mod or choose a category. Open a card to see versions and details.",
+            faqLinksTitle: "How do the links work?",
+            faqLinksText: "Buttons open reviews and downloads. A disabled button means that link has not been added yet.",
+            faqOwnerLabel: "Creator",
+            faqContinue: "Got it, open the catalog",
+            faqClose: "Close FAQ",
             searchPlaceholder: "🔍 Search mods in all categories...",
             filterAll: "All",
             filterSounds: "🎧 Sounds",
@@ -1600,6 +1754,13 @@
         if (heroTitle) heroTitle.innerHTML = t('heroTitle');
         if (heroLead) heroLead.textContent = t('heroLead');
         if (heroCta) heroCta.textContent = t('heroCta');
+
+        const localizedIds = { sitePatchLabel: 'sitePatchLabel', catalogSortLabel: 'sortLabel', faqKicker: 'faqKicker', faqTitle: 'faqTitle', faqIntro: 'faqIntro', faqCatalogTitle: 'faqCatalogTitle', faqCatalogText: 'faqCatalogText', faqHowTitle: 'faqHowTitle', faqHowText: 'faqHowText', faqLinksTitle: 'faqLinksTitle', faqLinksText: 'faqLinksText', faqOwnerLabel: 'faqOwnerLabel', faqContinue: 'faqContinue' };
+        Object.entries(localizedIds).forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.textContent = t(key); });
+        const faqClose = document.getElementById('faqClose');
+        if (faqClose) { faqClose.setAttribute('aria-label', t('faqClose')); faqClose.title = t('faqClose'); }
+        const catalogSort = document.getElementById('catalogSort');
+        if (catalogSort) { catalogSort.setAttribute('aria-label', t('sortLabel')); catalogSort.options[0].textContent = t('sortNewest'); catalogSort.options[1].textContent = t('sortOldest'); }
         
         const filterBtns = document.querySelectorAll('.filter-btn');
         if (filterBtns[0]) filterBtns[0].innerHTML = t('filterAll');
@@ -1790,12 +1951,14 @@
             const gainNode = audioCtx.createGain();
             oscillator.connect(gainNode);
             gainNode.connect(audioCtx.destination);
-            oscillator.frequency.setValueAtTime(900 + Math.random() * 200, audioCtx.currentTime);
+            const now = audioCtx.currentTime;
+            oscillator.frequency.setValueAtTime(620 + Math.random() * 70, now);
             oscillator.type = 'sine';
-            gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-            oscillator.start(audioCtx.currentTime);
-            oscillator.stop(audioCtx.currentTime + 0.05);
+            gainNode.gain.setValueAtTime(0.0001, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.018, now + 0.008);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+            oscillator.start(now);
+            oscillator.stop(now + 0.125);
         } catch (e) {}
     }
 
@@ -1911,8 +2074,48 @@
         }, 300);
     }
 
-    function getButtonClass(hasLinks) {
-        return hasLinks ? 'active-btn' : 'inactive-btn';
+    function getButtonClass(isAvailable) {
+        return isAvailable ? 'active-btn' : 'inactive-btn';
+    }
+
+    function getLinkButtonAttributes(url, action, name) {
+        const available = Boolean(url);
+        const safeName = String(name || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+        const label = t(available ? action + 'Action' : action + 'Missing', { name: safeName });
+        return `${available ? '' : 'disabled'} aria-label="${label}" title="${label}"`;
+    }
+
+    function dateTimestamp(value) {
+        const [day, month, year] = String(value || '').split('.').map(Number);
+        return day && month && year ? new Date(year, month - 1, day).getTime() : 0;
+    }
+
+    function latestItemTimestamp(item) {
+        const dates = [item?.current?.date, item?.date, ...(item?.versions || []).map(version => version.date)]
+            .map(dateTimestamp).filter(Boolean);
+        return dates.length ? Math.max(...dates) : 0;
+    }
+
+    function sortCatalogItems(items, dateSelector = latestItemTimestamp) {
+        const direction = document.getElementById('catalogSort')?.value === 'oldest' ? 1 : -1;
+        return [...items].sort((a, b) => {
+            const byDate = direction * (dateSelector(b) - dateSelector(a));
+            if (byDate) return byDate;
+            const aName = a.name || a.current?.name || '';
+            const bName = b.name || b.current?.name || '';
+            return aName.localeCompare(bName);
+        });
+    }
+
+    function isRecentMod(item) {
+        const timestamp = dateTimestamp(item?.date);
+        if (!timestamp) return false;
+        const age = (Date.now() - timestamp) / 86400000;
+        return age >= 0 && age <= 7;
+    }
+
+    function newBadge(item) {
+        return isRecentMod(item) ? ` <span class="new-badge">${t('newBadge')}</span>` : '';
     }
 
     function showSkeleton() {
@@ -2007,7 +2210,7 @@
 
     function renderItemWithVersions(containerId, data) {
         const container = document.getElementById(containerId);
-        let filtered = data;
+        let filtered = sortCatalogItems(data);
         
         if (globalSearchQuery) {
             filtered = filtered.filter(item => 
@@ -2032,12 +2235,12 @@
             <li class="glass-item" id="mod-${item.current.id}">
                 <div class="item-main-row">
                     <div class="item-buttons">
-                        <button class="btn-review ${getButtonClass(item.current.hasLinks)}" data-name="${item.current.name.replace(/'/g, "\\'")}" data-url="${item.current.reviewUrl}" ${!item.current.hasLinks ? 'disabled' : ''}>🔍</button>
-                        <button class="btn-download ${getButtonClass(item.current.hasLinks)}" data-name="${item.current.name.replace(/'/g, "\\'")}" data-url="${item.current.downloadUrl}" ${!item.current.hasLinks ? 'disabled' : ''}>⬇️</button>
+                        <button class="btn-review ${getButtonClass(Boolean(item.current.reviewUrl))}" data-name="${item.current.name.replace(/'/g, "\\'")}" data-url="${item.current.reviewUrl}" ${getLinkButtonAttributes(item.current.reviewUrl, 'review', item.current.name)}>🔍</button>
+                        <button class="btn-download ${getButtonClass(Boolean(item.current.downloadUrl))}" data-name="${item.current.name.replace(/'/g, "\\'")}" data-url="${item.current.downloadUrl}" ${getLinkButtonAttributes(item.current.downloadUrl, 'download', item.current.name)}>⬇️</button>
                         <button class="btn-copy" data-name="${item.current.name.replace(/'/g, "\\'")}" data-id="${item.current.id}">🔗</button>
                     </div>
                     <div class="item-info">
-                        <div class="item-name">${item.name}</div>
+                        <div class="item-name">${item.name}${newBadge(item.current)}</div>
                         <div class="item-date">last upd ${item.current.date}</div>
                     </div>
                 </div>
@@ -2045,15 +2248,15 @@
                     <div class="expand-content">
                         <div class="expand-desc">${getDesc(item.current)}</div>
                         <div class="versions-label">${t('oldVersions')}</div>
-                        ${item.versions.map(v => `
+                        ${sortCatalogItems(item.versions, version => dateTimestamp(version.date)).map(v => `
                             <div class="expand-version-item" id="mod-${v.id}">
                                 <div class="expand-version-buttons">
-                                    <button class="v-review ${getButtonClass(v.hasLinks)}" data-name="${v.name.replace(/'/g, "\\'")}" data-url="${v.reviewUrl}" ${!v.hasLinks ? 'disabled' : ''}>🔍</button>
-                                    <button class="v-download ${getButtonClass(v.hasLinks)}" data-name="${v.name.replace(/'/g, "\\'")}" data-url="${v.downloadUrl}" ${!v.hasLinks ? 'disabled' : ''}>⬇️</button>
+                                    <button class="v-review ${getButtonClass(Boolean(v.reviewUrl))}" data-name="${v.name.replace(/'/g, "\\'")}" data-url="${v.reviewUrl}" ${getLinkButtonAttributes(v.reviewUrl, 'review', v.name)}>🔍</button>
+                                    <button class="v-download ${getButtonClass(Boolean(v.downloadUrl))}" data-name="${v.name.replace(/'/g, "\\'")}" data-url="${v.downloadUrl}" ${getLinkButtonAttributes(v.downloadUrl, 'download', v.name)}>⬇️</button>
                                     <button class="v-copy" data-name="${v.name.replace(/'/g, "\\'")}" data-id="${v.id}">🔗</button>
                                 </div>
                                 <div class="expand-version-info">
-                                    <div class="expand-version-name">${v.name}</div>
+                                    <div class="expand-version-name">${v.name}${newBadge(v)}</div>
                                     <div class="expand-version-date">📅 ${v.date}</div>
                                 </div>
                                 <div class="expand-version-downloads">📥 ${v.downloads}</div>
@@ -2069,7 +2272,7 @@
 
     function renderBrands() {
         const container = document.getElementById('brandsList');
-        let filtered = [...familyBrands];
+        let filtered = sortCatalogItems(familyBrands);
         
         if (familySearchQuery) {
             filtered = filtered.filter(brand => 
@@ -2082,6 +2285,7 @@
         if (currentFilter !== 'all' && currentFilter !== 'family') {
             filtered = [];
         }
+        filtered = sortCatalogItems(filtered);
         
         const statsSpan = document.getElementById('searchStats');
         if (statsSpan) {
@@ -2102,12 +2306,12 @@
             <div class="family-brand-item" id="mod-${brand.current.id}">
                 <div class="brand-main-row">
                     <div class="brand-buttons">
-                        <button class="btn-review ${getButtonClass(brand.current.hasLinks)}" data-name="${brand.current.name.replace(/'/g, "\\'")}" data-url="${brand.current.reviewUrl}" ${!brand.current.hasLinks ? 'disabled' : ''}>🔍</button>
-                        <button class="btn-download ${getButtonClass(brand.current.hasLinks)}" data-name="${brand.current.name.replace(/'/g, "\\'")}" data-url="${brand.current.downloadUrl}" ${!brand.current.hasLinks ? 'disabled' : ''}>⬇️</button>
+                        <button class="btn-review ${getButtonClass(Boolean(brand.current.reviewUrl))}" data-name="${brand.current.name.replace(/'/g, "\\'")}" data-url="${brand.current.reviewUrl}" ${getLinkButtonAttributes(brand.current.reviewUrl, 'review', brand.current.name)}>🔍</button>
+                        <button class="btn-download ${getButtonClass(Boolean(brand.current.downloadUrl))}" data-name="${brand.current.name.replace(/'/g, "\\'")}" data-url="${brand.current.downloadUrl}" ${getLinkButtonAttributes(brand.current.downloadUrl, 'download', brand.current.name)}>⬇️</button>
                         <button class="btn-copy" data-name="${brand.current.name.replace(/'/g, "\\'")}" data-id="${brand.current.id}">🔗</button>
                     </div>
                     <div class="brand-info">
-                        <div class="brand-name">${brand.current.name}</div>
+                        <div class="brand-name">${brand.current.name}${newBadge(brand.current)}</div>
                         <div class="brand-date">last upd ${brand.current.date}</div>
                     </div>
                 </div>
@@ -2116,15 +2320,15 @@
                     <div>
                         <div class="versions-inner">
                             <div class="versions-label">${t('oldVersions')} (${brand.name})</div>
-                            ${brand.versions.map(v => `
+                            ${sortCatalogItems(brand.versions, version => dateTimestamp(version.date)).map(v => `
                                 <div class="version-item" id="mod-${v.id}">
                                     <div class="version-buttons">
-                                        <button class="version-review-btn ${getButtonClass(v.hasLinks)}" data-name="${v.name.replace(/'/g, "\\'")}" data-url="${v.reviewUrl}" ${!v.hasLinks ? 'disabled' : ''}>🔍</button>
-                                        <button class="version-download-btn ${getButtonClass(v.hasLinks)}" data-name="${v.name.replace(/'/g, "\\'")}" data-url="${v.downloadUrl}" ${!v.hasLinks ? 'disabled' : ''}>⬇️</button>
+                                        <button class="version-review-btn ${getButtonClass(Boolean(v.reviewUrl))}" data-name="${v.name.replace(/'/g, "\\'")}" data-url="${v.reviewUrl}" ${getLinkButtonAttributes(v.reviewUrl, 'review', v.name)}>🔍</button>
+                                        <button class="version-download-btn ${getButtonClass(Boolean(v.downloadUrl))}" data-name="${v.name.replace(/'/g, "\\'")}" data-url="${v.downloadUrl}" ${getLinkButtonAttributes(v.downloadUrl, 'download', v.name)}>⬇️</button>
                                         <button class="version-copy-btn" data-name="${v.name.replace(/'/g, "\\'")}" data-id="${v.id}">🔗</button>
                                     </div>
                                     <div class="version-info">
-                                        <div class="version-name">${v.name}</div>
+                                        <div class="version-name">${v.name}${newBadge(v)}</div>
                                         <div class="version-date">📅 ${v.date}</div>
                                     </div>
                                     <div class="version-downloads-right">📥 ${v.downloads}</div>
@@ -2154,13 +2358,13 @@
             return `
                 <div class="top-item">
                     <div class="top-buttons">
-                        <button class="top-review-btn ${getButtonClass(item.hasLinks)}" data-name="${item.name.replace(/'/g, "\\'")}" data-url="${item.reviewUrl}" ${!item.hasLinks ? 'disabled' : ''}>🔍</button>
-                        <button class="top-download-btn ${getButtonClass(item.hasLinks)}" data-name="${item.name.replace(/'/g, "\\'")}" data-url="${item.downloadUrl}" ${!item.hasLinks ? 'disabled' : ''}>⬇️</button>
+                        <button class="top-review-btn ${getButtonClass(Boolean(item.reviewUrl))}" data-name="${item.name.replace(/'/g, "\\'")}" data-url="${item.reviewUrl}" ${getLinkButtonAttributes(item.reviewUrl, 'review', item.name)}>🔍</button>
+                        <button class="top-download-btn ${getButtonClass(Boolean(item.downloadUrl))}" data-name="${item.name.replace(/'/g, "\\'")}" data-url="${item.downloadUrl}" ${getLinkButtonAttributes(item.downloadUrl, 'download', item.name)}>⬇️</button>
                         <button class="top-copy-btn" data-name="${item.name.replace(/'/g, "\\'")}" data-id="${item.id}">🔗</button>
                     </div>
                     <div class="top-rank">${medal}</div>
                     <div class="top-info">
-                        <div class="top-name">${item.name}</div>
+                        <div class="top-name">${item.name}${newBadge(item)}</div>
                         <div class="top-date">📅 ${item.date}</div>
                     </div>
                     <div class="top-downloads-right">📥 ${item.downloads}</div>
@@ -2230,6 +2434,9 @@
         });
     });
 
+    const catalogSort = document.getElementById('catalogSort');
+    if (catalogSort) catalogSort.addEventListener('change', applyFilters);
+
     const familyHeader = document.getElementById('familyHeader');
     const familyContent = document.getElementById('familyContent');
     if (familyHeader && familyContent) {
@@ -2297,11 +2504,59 @@
         }
     }, { passive: true });
 
+    function closeWelcomeFaq() {
+        const overlay = document.getElementById('faqOverlay');
+        if (!overlay || overlay.hidden) return;
+        overlay.hidden = true;
+        document.body.style.overflow = '';
+    }
+
+    function showWelcomeFaqOnFirstVisit() {
+        const overlay = document.getElementById('faqOverlay');
+        if (!overlay || localStorage.getItem('ilumnFaqSeen') === '1') return;
+        localStorage.setItem('ilumnFaqSeen', '1');
+        overlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => document.getElementById('faqClose')?.focus());
+    }
+
+    const faqOverlay = document.getElementById('faqOverlay');
+    const faqCloseButton = document.getElementById('faqClose');
+    const faqContinueButton = document.getElementById('faqContinue');
+    if (faqCloseButton) faqCloseButton.addEventListener('click', closeWelcomeFaq);
+    if (faqContinueButton) faqContinueButton.addEventListener('click', closeWelcomeFaq);
+    if (faqOverlay) {
+        faqOverlay.addEventListener('click', event => {
+            if (event.target === faqOverlay) closeWelcomeFaq();
+        });
+        faqOverlay.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeWelcomeFaq();
+                return;
+            }
+            if (event.key === 'Tab') {
+                const controls = [...faqOverlay.querySelectorAll('button:not(:disabled)')];
+                if (!controls.length) return;
+                const first = controls[0];
+                const last = controls[controls.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+    }
+
     showSkeleton();
     setTimeout(() => {
         applyFilters();
         updateTotalModsCount();
         updateAllTexts();
+        showWelcomeFaqOnFirstVisit();
     }, 300);
 
     document.addEventListener('click', (e) => {
