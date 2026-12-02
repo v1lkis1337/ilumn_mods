@@ -2435,7 +2435,9 @@
     });
 
     const catalogSort = document.getElementById('catalogSort');
-    if (catalogSort) catalogSort.addEventListener('change', applyFilters);
+    if (catalogSort) catalogSort.addEventListener('change', () => {
+        applyFilters();
+    });
 
     const familyHeader = document.getElementById('familyHeader');
     const familyContent = document.getElementById('familyContent');
