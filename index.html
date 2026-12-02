@@ -2,8 +2,13 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>ilumn | Family Redux + Versions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ilumn — модификации для GTA 5 RP</title>
+    <meta name="theme-color" content="#080a0f">
+    <meta name="description" content="Каталог модификаций для GTA 5 RP: редуксы, звуки, GUNPAC, TIME/MAP и сборки игровых семей.">
+    <meta property="og:title" content="ilumn — модификации для GTA 5 RP">
+    <meta property="og:description" content="Подборка редуксов, звуков и игровых модификаций для GTA 5 RP, Majestic RP и Russia Online.">
+    <meta property="og:type" content="website">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -1117,6 +1122,221 @@
         @media (prefers-reduced-motion: reduce) {
             * { animation: none !important; transition: none !important; }
         }
+    
+        :root {
+            color-scheme: dark; --bg: #080a0f;
+            --bg-gradient: radial-gradient(ellipse at 50% -18%, rgba(119,96,255,.16), transparent 52%), #080a0f;
+            --glass-bg: rgba(17,20,28,.9); --glass-border: rgba(163,173,194,.13);
+            --glass-border-hover: rgba(178,157,255,.5); --text-primary: #f2f3f7;
+            --text-secondary: #a4a9b6; --text-muted: #777e8d; --accent: #a58bff;
+            --accent-glow: rgba(165,139,255,.1); --backdrop-blur: blur(18px);
+            --toast-bg: rgba(18,20,27,.97); --neon-glow: none;
+            --neon-border: 0 0 0 1px rgba(163,173,194,.12);
+            --neon-hover: 0 0 0 1px rgba(165,139,255,.4), 0 14px 36px rgba(0,0,0,.24);
+            --btn-review: rgba(105,154,255,.12); --btn-review-hover: rgba(105,154,255,.22);
+            --btn-download: rgba(81,201,145,.12); --btn-download-hover: rgba(81,201,145,.22);
+            --btn-inactive: rgba(132,141,160,.08); --btn-inactive-color: #727a89;
+            --btn-copy: rgba(165,139,255,.12); --btn-copy-hover: rgba(165,139,255,.24);
+        }
+        [data-theme="light"] {
+            color-scheme: light; --bg: #f4f5f8;
+            --bg-gradient: radial-gradient(ellipse at 50% -18%, rgba(119,96,255,.1), transparent 52%), #f4f5f8;
+            --glass-bg: rgba(255,255,255,.94); --glass-border: rgba(24,31,45,.11);
+            --glass-border-hover: rgba(111,84,214,.42); --text-primary: #171a22;
+            --text-secondary: #545c6b; --text-muted: #788091; --accent: #6d55d9;
+            --accent-glow: rgba(109,85,217,.08); --toast-bg: rgba(255,255,255,.97);
+            --neon-glow: none; --neon-border: 0 0 0 1px rgba(24,31,45,.1);
+            --neon-hover: 0 0 0 1px rgba(109,85,217,.32), 0 14px 36px rgba(40,45,70,.12);
+            --btn-review: rgba(59,130,246,.1); --btn-review-hover: rgba(59,130,246,.2);
+            --btn-download: rgba(34,197,94,.1); --btn-download-hover: rgba(34,197,94,.2);
+            --btn-inactive: rgba(100,100,120,.08); --btn-inactive-color: #858b99;
+            --btn-copy: rgba(124,86,220,.1); --btn-copy-hover: rgba(124,86,220,.2);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+        body {
+            background: var(--bg); background-image: var(--bg-gradient); background-attachment: fixed;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            letter-spacing: -.01em; -webkit-font-smoothing: antialiased;
+        }
+        button, input { font: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .container { max-width: 1440px; width: min(100% - 48px, 1440px); padding: 26px 0 42px; }
+        .header {
+            position: relative; display: grid; grid-template-columns: auto auto 1fr auto;
+            gap: 12px; align-items: center; margin-bottom: 22px; padding: 5px 0 19px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo h1 { font-size: 1.65rem; font-weight: 750; letter-spacing: -.07em; text-shadow: none; }
+        .header-stats, .sound-toggle, .lang-toggle, .theme-toggle, .filter-btn,
+        .global-search input, .search-box input, .family-header, .family-inner {
+            background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--backdrop-blur);
+        }
+        .header-stats { padding: 8px 12px; border-radius: 999px; font-size: .72rem; white-space: nowrap; }
+        .header-right { display: flex; align-items: center; justify-self: end; gap: 7px; }
+        .sound-toggle, .lang-toggle, .theme-toggle {
+            min-height: 40px; padding: 0 13px; border-radius: 999px; color: var(--text-secondary);
+            transition: .2s ease; font-size: .76rem;
+        }
+        .theme-toggle { width: 40px; padding: 0; }
+        .sound-toggle:hover, .lang-toggle:hover, .theme-toggle:hover { border-color: var(--glass-border-hover); color: var(--text-primary); transform: translateY(-1px); }
+        .updates-section { margin: 0 0 20px; border: 1px solid var(--glass-border); border-radius: 16px; background: rgba(15,17,23,.62); overflow: hidden; }
+        [data-theme="light"] .updates-section { background: rgba(255,255,255,.62); }
+        .updates-header { min-height: 48px; padding: 12px 16px; }
+        .updates-title { font-size: .72rem; letter-spacing: .06em; }
+        .updates-arrow { color: var(--text-muted); }
+        .updates-list { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 12px 12px; }
+        .update-item { padding: 9px 11px; border: 1px solid var(--glass-border); border-radius: 11px; background: var(--glass-bg); color: var(--text-secondary); font-size: .7rem; cursor: pointer; }
+        .update-item:hover { border-color: var(--glass-border-hover); color: var(--text-primary); }
+        .upd-date { color: var(--text-muted); }
+        .hero {
+            position: relative; display: flex; align-items: center; justify-content: space-between;
+            min-height: 230px; margin: 0 0 18px; padding: 32px 38px; overflow: hidden;
+            border: 1px solid var(--glass-border); border-radius: 22px;
+            background: linear-gradient(115deg, rgba(20,22,32,.98), rgba(31,25,48,.84));
+        }
+        [data-theme="light"] .hero { background: linear-gradient(115deg,#fff,#efedfb); }
+        .hero-content { position: relative; z-index: 1; max-width: 690px; }
+        .hero-eyebrow { display: flex; align-items: center; gap: 9px; color: var(--text-secondary); font-size: .68rem; font-weight: 700; letter-spacing: .15em; }
+        .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: #9c84ff; box-shadow: 0 0 12px rgba(156,132,255,.7); }
+        .hero h2 { margin: 13px 0 9px; color: var(--text-primary); font-size: clamp(1.8rem,4vw,2.7rem); line-height: 1.08; letter-spacing: -.06em; }
+        .hero h2 strong { color: #aa96ff; font-weight: 750; }
+        [data-theme="light"] .hero h2 strong { color: #6d55d9; }
+        .hero p { max-width: 590px; color: var(--text-secondary); font-size: .9rem; line-height: 1.6; }
+        .hero-games { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+        .hero-games span { padding: 7px 10px; border: 1px solid var(--glass-border); border-radius: 9px; color: var(--text-secondary); font-size: .68rem; }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 12px; min-height: 40px; margin-top: 17px;
+            padding: 0 14px; border: 1px solid rgba(170,150,255,.32); border-radius: 11px;
+            background: rgba(165,139,255,.12); color: var(--text-primary); text-decoration: none; font-size: .75rem; font-weight: 600; transition: .2s ease;
+        }
+        .hero-cta:hover { background: rgba(165,139,255,.2); transform: translateY(-1px); }
+        .hero-cta b { color: var(--accent); font-size: .95rem; }
+        .hero-mark {
+            position: relative; width: 145px; height: 145px; margin-right: 36px; display: grid; place-items: center;
+            border: 1px solid rgba(170,150,255,.25); border-radius: 38px; transform: rotate(-12deg);
+            background: linear-gradient(145deg,rgba(170,150,255,.13),rgba(170,150,255,.02));
+        }
+        .hero-mark span { color: rgba(215,205,255,.9); font-size: 4rem; font-weight: 800; letter-spacing: -.12em; transform: rotate(12deg) translateX(-4px); }
+        [data-theme="light"] .hero-mark span { color: #6d55d9; }
+        .hero-mark i, .hero-mark b { position: absolute; width: 175px; height: 175px; border: 1px solid rgba(170,150,255,.14); border-radius: 46px; }
+        .hero-mark b { width: 205px; height: 205px; border-color: rgba(170,150,255,.08); }
+        .search-section { margin: 0 0 24px; }
+        .global-search { margin-bottom: 10px; }
+        .global-search input, .search-box input { min-height: 48px; padding: 0 17px; border-radius: 14px; background: var(--glass-bg); color: var(--text-primary); font-size: .86rem; }
+        .global-search input:focus, .search-box input:focus { border-color: var(--glass-border-hover); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .filter-buttons { gap: 7px; }
+        .filter-btn { min-height: 39px; padding: 0 13px; border-radius: 11px; font-size: .74rem; }
+        .filter-btn.active { color: var(--text-primary); border-color: rgba(165,139,255,.46); background: var(--accent-glow); }
+        .main-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; justify-content: initial; margin: 0 0 28px; align-items: start; }
+        .category { min-width: 0; max-width: none; padding: 16px; border: 1px solid var(--glass-border); border-radius: 17px; background: rgba(14,17,23,.48); }
+        [data-theme="light"] .category { background: rgba(255,255,255,.52); }
+        .category-title { min-height: 25px; gap: 8px; margin-bottom: 4px; font-size: .83rem; letter-spacing: .015em; }
+        .category-title svg { width: 17px; height: 17px; color: var(--accent); }
+        .category-sub { min-height: 20px; margin: 1px 0 14px; font-size: .59rem; letter-spacing: .1em; }
+        .item-list { gap: 8px; }
+        .glass-item, .family-brand-item { border: 1px solid var(--glass-border); border-radius: 13px; background: var(--glass-bg); backdrop-filter: none; }
+        .glass-item:hover, .family-brand-item:hover { transform: translateY(-2px); }
+        .item-main-row, .brand-main-row { min-height: 74px; gap: 10px; padding: 11px; }
+        .item-buttons, .brand-buttons { min-width: 58px; gap: 4px; }
+        .btn-review, .btn-download, .btn-copy { min-height: 22px; padding: 3px 6px; border-radius: 7px; font-size: .59rem; }
+        .item-info, .brand-info, .version-info { min-width: 0; text-align: left; }
+        .item-name, .brand-name { font-size: .77rem; line-height: 1.3; overflow-wrap: anywhere; }
+        .item-date, .brand-date, .version-date, .top-date { margin-top: 4px; font-size: .64rem; }
+        .expand-content, .versions-inner { padding: 0 11px 11px; }
+        .expand-desc { margin: 10px 0 4px; font-size: .73rem; line-height: 1.55; }
+        .expand-version-item, .version-item { padding: 8px 9px; border: 1px solid var(--glass-border); background: var(--accent-glow); }
+        .family-section { margin: 18px 0 26px; }
+        .family-header { min-height: 74px; padding: 16px 19px; border-radius: 17px; }
+        .family-header:hover { box-shadow: var(--neon-hover); transform: translateY(-1px); }
+        .family-header h3 { font-size: .98rem; font-weight: 650; }
+        .family-header span { display: inline-block; margin-top: 4px; font-size: .72rem; }
+        .family-content.open { margin-top: 11px; }
+        .family-inner { padding: 18px; border-radius: 17px; }
+        .search-box { margin-bottom: 17px; }
+        .section-label { margin: 22px 0 12px; padding-bottom: 9px; font-size: .66rem; letter-spacing: .12em; }
+        .top-items { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-bottom: 21px; }
+        .top-item { min-width: 0; padding: 10px 11px; border: 1px solid var(--glass-border); border-left: 2px solid var(--accent); border-radius: 12px; background: var(--glass-bg); }
+        .top-item:hover { transform: translateY(-2px); }
+        .top-buttons { min-width: 42px; gap: 4px; }
+        .top-review-btn, .top-download-btn, .top-copy-btn { min-height: 21px; border-radius: 7px; font-size: .59rem; }
+        .top-rank { min-width: 23px; }
+        .top-info { min-width: 0; text-align: left; }
+        .top-name { font-size: .76rem; overflow-wrap: anywhere; }
+        .top-downloads-right, .version-downloads-right { min-width: 36px; font-size: .58rem; }
+        .brands-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+        .family-brand-item { margin-bottom: 0; }
+        .version-name { font-size: .72rem; }
+        .versions-label { margin: 10px 0 4px; font-size: .61rem; letter-spacing: .07em; }
+        .footer { margin-top: 28px; padding-top: 22px; }
+        .discord-text { font-size: .84rem; }
+        .discord-nick { padding: 7px 15px; border-radius: 10px; font-size: .81rem; }
+        .info-text { max-width: 460px; font-size: .72rem; line-height: 1.6; }
+        .build-version { font-size: .58rem; }
+        .toast { max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; font-size: .81rem; }
+        .no-results { grid-column: 1 / -1; }
+        @media (max-width: 1120px) {
+            .container { width: min(100% - 36px, 920px); }
+            .main-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .brands-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .top-items { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            .container { width: min(100% - 26px, 560px); padding: 17px 0 30px; }
+            .header { grid-template-columns: 1fr auto; gap: 8px 10px; margin-bottom: 17px; padding-bottom: 14px; }
+            .logo { grid-column: 1; grid-row: 1; }
+            .logo h1 { font-size: 1.5rem; }
+            .header-stats#totalModsCount { grid-column: 1; grid-row: 2; justify-self: start; }
+            .header-stats#viewsCount { grid-column: 1; grid-row: 3; justify-self: start; }
+            .header-right { grid-column: 2; grid-row: 1 / span 3; align-self: center; gap: 5px; }
+            .sound-toggle, .lang-toggle, .theme-toggle { min-height: 37px; padding: 0 10px; font-size: .7rem; }
+            .theme-toggle { width: 37px; padding: 0; }
+            .hero { min-height: 220px; padding: 24px 21px; border-radius: 18px; }
+            .hero-content { max-width: 94%; }
+            .hero h2 { font-size: clamp(1.65rem,7vw,2.2rem); }
+            .hero p { max-width: 430px; font-size: .79rem; }
+            .hero-mark { position: absolute; right: -54px; width: 130px; height: 130px; margin: 0; opacity: .43; }
+            .hero-mark i { width: 158px; height: 158px; }
+            .hero-mark b { width: 188px; height: 188px; }
+            .hero-games span { padding: 6px 8px; font-size: .62rem; }
+            .updates-section { margin-bottom: 16px; }
+            .updates-list { flex-direction: column; flex-wrap: nowrap; }
+            .update-item { width: 100%; }
+            .global-search { margin-bottom: 9px; }
+            .filter-buttons { flex-wrap: nowrap; overflow-x: auto; padding: 1px 2px 6px; scrollbar-width: none; }
+            .filter-buttons::-webkit-scrollbar { display: none; }
+            .filter-btn { flex: 0 0 auto; min-height: 37px; padding: 0 11px; }
+            .main-grid { grid-template-columns: 1fr; gap: 11px; margin-bottom: 19px; }
+            .category { padding: 14px; border-radius: 15px; }
+            .item-main-row, .brand-main-row { min-height: 70px; padding: 10px; }
+            .family-header { padding: 14px 15px; }
+            .family-inner { padding: 13px; }
+            .top-items, .brands-list { grid-template-columns: 1fr; }
+            .top-item { padding: 10px 11px; }
+            .footer { margin-top: 23px; }
+        }
+        @media (max-width: 390px) {
+            .container { width: calc(100% - 20px); }
+            .header-right { gap: 4px; }
+            .sound-toggle, .lang-toggle { min-height: 35px; padding: 0 8px; font-size: .65rem; }
+            .theme-toggle { width: 35px; min-height: 35px; }
+            .header-stats { padding: 7px 9px; font-size: .65rem; }
+            .hero { min-height: 200px; padding: 21px 16px; }
+            .hero-eyebrow { font-size: .6rem; }
+            .hero-games { gap: 5px; }
+            .hero-games span { padding: 5px 7px; font-size: .58rem; }
+            .category { padding: 11px; }
+            .item-main-row, .brand-main-row { gap: 8px; padding: 9px; }
+            .item-buttons, .brand-buttons { min-width: 52px; }
+            .btn-review, .btn-download, .btn-copy { padding: 3px 5px; font-size: .55rem; }
+            .updates-title { font-size: .65rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+
     </style>
 </head>
 <body data-theme="dark">
@@ -1136,6 +1356,17 @@
             </button>
         </div>
     </div>
+
+    <section class="hero" aria-label="Каталог GTA RP">
+        <div class="hero-content">
+            <div class="hero-eyebrow"><span class="hero-dot"></span><span id="heroEyebrow">КАТАЛОГ МОДИФИКАЦИЙ GTA RP</span></div>
+            <h2 id="heroTitle">Настрой игру <strong>под себя</strong></h2>
+            <p id="heroLead">Редуксы, звуки, оружие и карты для GTA 5 RP — собрали нужное в одном месте.</p>
+            <div class="hero-games"><span>GTA 5 RP</span><span>Majestic RP</span><span>Russia Online</span></div>
+            <a class="hero-cta" href="#searchSection"><span id="heroCta">Открыть каталог</span><b aria-hidden="true">↓</b></a>
+        </div>
+        <div class="hero-mark" aria-hidden="true"><span>IL</span><i></i><b></b></div>
+    </section>
 
     <!-- ПЛАШКА С ОБНОВЛЕНИЯМИ -->
     <div class="updates-section" id="updatesSection">
@@ -1162,7 +1393,7 @@
         </div>
     </div>
 
-    <div class="search-section">
+    <div class="search-section" id="searchSection">
         <div class="global-search">
             <input type="text" id="globalSearch" placeholder="🔍 Поиск модов по всем категориям..." autocomplete="off">
         </div>
@@ -1252,7 +1483,7 @@
     </div>
 </div>
 
-<div class="build-version">0.08 upd 17.06.2026</div>
+<div class="build-version">0.09 · 03.12.2026</div>
 
 <script>
     // === ДАННЫЕ ===
@@ -1263,6 +1494,10 @@
     const translations = {
         ru: {
             totalMods: "📦 всего модов:",
+            heroEyebrow: "КАТАЛОГ МОДИФИКАЦИЙ GTA RP",
+            heroTitle: "Настрой игру <strong>под себя</strong>",
+            heroLead: "Редуксы, звуки, оружие и карты для GTA 5 RP — собрали нужное в одном месте.",
+            heroCta: "Открыть каталог",
             searchPlaceholder: "🔍 Поиск модов по всем категориям...",
             filterAll: "Все",
             filterSounds: "🎧 Звуки",
@@ -1302,6 +1537,10 @@
         },
         en: {
             totalMods: "📦 total mods:",
+            heroEyebrow: "GTA RP MODIFICATION HUB",
+            heroTitle: "Make the game <strong>your own</strong>",
+            heroLead: "Redux packs, sounds, weapons and maps for GTA 5 RP — everything you need in one place.",
+            heroCta: "Browse the catalog",
             searchPlaceholder: "🔍 Search mods in all categories...",
             filterAll: "All",
             filterSounds: "🎧 Sounds",
@@ -1352,6 +1591,15 @@
     function updateAllTexts() {
         const globalSearch = document.getElementById('globalSearch');
         if (globalSearch) globalSearch.placeholder = t('searchPlaceholder');
+
+        const heroEyebrow = document.getElementById('heroEyebrow');
+        const heroTitle = document.getElementById('heroTitle');
+        const heroLead = document.getElementById('heroLead');
+        const heroCta = document.getElementById('heroCta');
+        if (heroEyebrow) heroEyebrow.textContent = t('heroEyebrow');
+        if (heroTitle) heroTitle.innerHTML = t('heroTitle');
+        if (heroLead) heroLead.textContent = t('heroLead');
+        if (heroCta) heroCta.textContent = t('heroCta');
         
         const filterBtns = document.querySelectorAll('.filter-btn');
         if (filterBtns[0]) filterBtns[0].innerHTML = t('filterAll');
